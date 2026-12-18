@@ -310,6 +310,7 @@ export default function App() {
           }}
           onOpenHowToPlay={() => setShowHowToPlay(true)}
           fps={fps}
+          totalParticipants={participants.length}
           leaderboard={leaderboard}
           skillFeed={skillFeed}
           muted={muted}

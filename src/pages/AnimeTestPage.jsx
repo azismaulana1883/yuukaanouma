@@ -284,6 +284,7 @@ export default function AnimeTestPage({ onBackToMain }) {
           onForceRandomSkill={handleForceRandomSkill}
           onOpenHowToPlay={() => setShowHowToPlay(true)}
           fps={fps}
+          totalParticipants={participants.length}
           leaderboard={leaderboard}
           skillFeed={skillFeed}
           muted={muted}

@@ -28,6 +28,7 @@ export default function RaceHudOverlay({
   onForceRandomSkill,
   onOpenHowToPlay,
   fps = 60,
+  totalParticipants,
   leaderboard,
   skillFeed,
   muted,
@@ -206,7 +207,7 @@ export default function RaceHudOverlay({
         <div className="leaderboard-strip">
           <div className="leaderboard-title">
             <span>Posisi Live</span>
-            <span>{leaderboard.length} Peserta</span>
+            <span>{totalParticipants ?? leaderboard.length} Peserta</span>
           </div>
           <div className="leaderboard-items">
             {leaderboard.slice(0, 8).map((r, idx) => (
