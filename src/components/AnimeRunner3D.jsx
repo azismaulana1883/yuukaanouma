@@ -15,7 +15,8 @@ const AnimeRunner3D = memo(function AnimeRunner3D({ racer, raceStatus }) {
   const prevFrameIdx = useRef(-1);
   const { camera } = useThree();
 
-  const preset = ANIME_CHAR_PRESETS[(racer.gate - 1) % ANIME_CHAR_PRESETS.length];
+  const preset =
+    racer.spritePreset || ANIME_CHAR_PRESETS[(racer.gate - 1) % ANIME_CHAR_PRESETS.length];
   const textures = useMemo(() => getCachedAnimeSpriteTextures(preset), [preset]);
 
   useFrame((_, delta) => {

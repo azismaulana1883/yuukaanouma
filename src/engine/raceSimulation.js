@@ -4,6 +4,7 @@ import {
   pickAnyUnusedSkillFromLoadout,
   pickRandomSkillFromLoadout
 } from '../data/umaSkills.js';
+import { pickUniqueAnimePresets } from './animeSpriteGenerator.js';
 
 const RANK_MULT = { S: 1.04, A: 1.015, B: 0.99, C: 0.96 };
 const ENABLE_TIMER_PACER = true;
@@ -69,6 +70,7 @@ export function createRacersState(participants, arena, targetDurationSec, distan
   const total = participants.length;
   const usableWidth = arena.trackWidth - 2.6;
   const baseProgressRate = 1.0 / Math.max(8, targetDurationSec);
+  const uniqueAnimePresets = pickUniqueAnimePresets(total);
 
   return participants.map((p, index) => {
     const laneNorm = total === 1 ? 0 : (index / (total - 1)) * 2 - 1;
@@ -101,6 +103,7 @@ export function createRacersState(participants, arena, targetDurationSec, distan
       gate: index + 1,
       coat: p.coat,
       silkColor: p.silkColor,
+      spritePreset: uniqueAnimePresets[index],
       innateProfile: innate,
       activeGreens,
       innateSpeedMult,
